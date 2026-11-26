@@ -2,7 +2,7 @@
 
 Upload a bank statement and an invoice list. Recon works out which payment paid which invoice, says why, flags what a person should double-check, shows who still owes money, and drafts the reminder emails.
 
-**Live demo:** _add your Streamlit link here_ (it opens with sample data, so you can try it without uploading anything).
+**Live demo:** https://invoice-reconciler-h8r2jfxauldsmikbn9yjxu.streamlit.app (it opens with sample data, so you can try it without uploading anything).
 
 ![Recon: 17 payments came in, 10 reconciled, 4 to check and 3 that don't match any invoice, shown as a tally strip](docs/screenshot.png)
 
