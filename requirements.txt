@@ -1,0 +1,5 @@
+streamlit>=1.67
+pandas>=2.2
+rapidfuzz>=3.0
+openpyxl>=3.1
+google-genai>=1.0   # optional: only for "Reword with AI"

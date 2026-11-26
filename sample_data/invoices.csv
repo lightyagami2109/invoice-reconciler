@@ -1,0 +1,26 @@
+Invoice No.,Bill To,Invoice Date,Due Date,Taxable Value,GST @18%,Grand Total (INR),Notes
+INV-1001,Kaveri Textiles Pvt Ltd,02-09-2026,02-10-2026,"50,000.00","9,000.00","₹59,000.00",Freight + handling
+INV-1002,Sharma Enterprises,2026-09-03,2026-09-18,"25,000.00","4,500.00","29,500.00",
+INV-1003,Mehta & Sons Hardware,05/09/2026,05/10/2026,"1,20,000.00","21,600.00","1,41,600.00",
+INV-1004,Lotus Pharma Distributors,06 Sep 2026,06 Oct 2026,"40,000.00","7,200.00","₹47,200.00",
+INV-1005,Lotus Pharma Distributors,10-09-2026,10-10-2026,"35,000.00","6,300.00","41,300.00",
+INV-1006,Coastal Agro Exports LLP,2026-09-11,2026-10-11,"2,00,000.00","36,000.00","2,36,000.00",Freight + handling
+INV-1007,Nandi Hills Organics,12/09/2026,27/09/2026,"18,000.00","3,240.00","₹21,240.00",
+INV-1008,Indus Tech Solutions Pvt Ltd,15 Sep 2026,15 Oct 2026,"75,000.00","13,500.00","88,500.00",
+INV-1009,Patel Packaging Co,16-09-2026,01-10-2026,"30,000.00","5,400.00","35,400.00",
+INV-1010,Green Valley Foods,2026-09-18,2026-10-18,"22,500.00","4,050.00","₹26,550.00",
+INV-1011,Sunrise Auto Parts,20/09/2026,20/10/2026,"60,000.00","10,800.00","70,800.00",Freight + handling
+INV-1012,Kaveri Textiles Pvt Ltd,22 Sep 2026,22 Oct 2026,"45,000.00","8,100.00","53,100.00",
+,,,,,,,
+INV-1013,Sharma Enterprises,24-09-2026,09-10-2026,"12,000.00","2,160.00","₹14,160.00",
+INV-1014,Mehta & Sons Hardware,2026-09-26,2026-10-26,"80,000.00","14,400.00","94,400.00",
+INV-1015,Deccan Cold Storage,28/09/2026,13/10/2026,"15,000.00","2,700.00","17,700.00",
+INV-1016,Coastal Agro Exports LLP,01 Oct 2026,31 Oct 2026,"1,50,000.00","27,000.00","₹1,77,000.00",Freight + handling
+INV-1017,Indus Tech Solutions Pvt Ltd,03-10-2026,02-11-2026,"75,000.00","13,500.00","88,500.00",
+INV-1018,Nandi Hills Organics,2026-10-06,2026-10-21,"9,500.00","1,710.00","11,210.00",
+INV-1019,Patel Packaging Co,08/10/2026,23/10/2026,"30,000.00","5,400.00","₹35,400.00",
+INV-1020,Green Valley Foods,12 Oct 2026,11 Nov 2026,"27,000.00","4,860.00","31,860.00",
+INV-1021,Sunrise Auto Parts,15-10-2026,14-11-2026,"42,000.00","7,560.00","49,560.00",Freight + handling
+INV-1022,Deccan Cold Storage,2026-10-18,2026-11-02,"15,000.00","2,700.00","₹17,700.00",
+INV-1023,Lotus Pharma Distributors,20/10/2026,19/11/2026,"55,000.00","9,900.00","64,900.00",
+INV-1024,Kaveri Textiles Pvt Ltd,25 Oct 2026,24 Nov 2026,"38,000.00","6,840.00","44,840.00",
