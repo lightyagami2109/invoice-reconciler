@@ -52,7 +52,7 @@ On the sample data (17 payments), Recon matches 10 automatically, sends 4 for re
 
 ## Run it locally
 
-Needs Python 3.10+.
+Needs Python 3.11+ (3.12 recommended, and pick 3.12 when deploying).
 
 **On a Mac, the quick way:** run `bash run.command` from this folder (or double-click `run.command`). The first run installs the packages into `.venv`, and every run opens the app in your browser.
 

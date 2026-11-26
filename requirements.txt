@@ -1,5 +1,6 @@
-streamlit>=1.67
-pandas>=2.2
-rapidfuzz>=3.0
-openpyxl>=3.1
-google-genai>=1.0   # optional: only for "Reword with AI"
+# Exact versions this app was tested with (Python 3.12), so a redeploy months later installs the same thing.
+streamlit==1.67.0
+pandas==3.0.5
+rapidfuzz==3.14.6
+openpyxl==3.1.5
+google-genai==3.6.1   # optional: only for "Reword with AI"
