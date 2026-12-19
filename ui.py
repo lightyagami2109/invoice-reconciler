@@ -95,6 +95,28 @@ CSS = """
 .rc-key .rc-sw.late { background: var(--rc-red); }
 .rc-key .rc-sw.due { background: var(--rc-due); }
 
+/* Needs you: the payments the agent worked on, one passbook entry each.
+   The small strip fills with ticks as suggestions get approved. */
+.rc-qhead { font-size: 1.15rem; color: var(--rc-ink); margin: .3rem 0 0; }
+.rc-qhead b { font-variant-numeric: tabular-nums; }
+.rc-tally.rc-queue { max-width: 26rem; margin: .7rem 0 .2rem; }
+.rc-tally.rc-queue .rc-cell { height: 30px; }
+.rc-tally.rc-queue .rc-cell.ok::after { width: 5px; height: 10px; border-width: 0 2px 2px 0; }
+.rc-cell.rejected { background: var(--rc-rule); }
+
+[class*="st-key-rc-card-"] { position: relative; padding: 1.1rem .3rem 1.1rem 1.2rem;
+                             border-bottom: 1px solid var(--rc-rule); gap: .6rem; }
+[class*="st-key-rc-card-"]::before { content: ""; position: absolute; left: 0; top: 1.2rem; bottom: 1.2rem;
+                                     width: 3px; border-radius: 2px; background: var(--c); }
+[class*="st-key-rc-card-check"] { --c: var(--rc-pencil); }
+[class*="st-key-rc-card-miss"] { --c: var(--rc-red); }
+[class*="st-key-rc-card-done"] { --c: var(--rc-tick); }
+[class*="st-key-rc-card-rejected"] { --c: var(--rc-ink-soft); }
+.rc-entry { display: grid; grid-template-columns: 1fr 9.5rem; gap: 1.2rem; }
+.rc-entry .rc-who { color: var(--rc-ink-soft); font-size: .9rem; margin-bottom: .2rem; }
+.rc-entry .rc-amt small { display: block; margin-top: .2rem; font-weight: 400; font-size: .85rem;
+                          color: var(--rc-ink-soft); }
+
 @media (max-width: 700px) {
   .rc-summary { font-size: 1.35rem; }
   .rc-head { display: none; }
@@ -102,6 +124,8 @@ CSS = """
   .rc-date { grid-column: 1 / -1; }
   .rc-owed { grid-template-columns: 1fr auto; }
   .rc-bar { grid-column: 1 / -1; grid-row: 2; }
+  .rc-entry { grid-template-columns: 1fr; }
+  .rc-entry .rc-amt { text-align: left; }
 }
 </style>
 """
@@ -226,4 +250,40 @@ def owed_by_customer(result: ReconResult) -> str:
     return key + "".join(rows)
 
 
-__all__ = ["CSS", "header", "summary", "check_rows", "miss_rows", "owed_by_customer", "HIGH"]
+DONE, REJECTED = {"approved", "handled"}, "rejected"
+_DECIDED = {"approved": "Approved", "handled": "Handled by a person", "rejected": "Rejected"}
+
+
+def queue_head(proposals: list, decisions: dict, kinds: dict) -> str:
+    """'2 of 7 cleared' and a strip of boxes that turn into ticks as suggestions are approved."""
+    done = sum(decisions.get(p.payment_id) in DONE for p in proposals)
+    waiting = sum(p.payment_id not in decisions for p in proposals)
+    cells = []
+    for p in proposals:
+        state = decisions.get(p.payment_id)
+        kind = "ok" if state in DONE else "rejected" if state == REJECTED else kinds[p.payment_id]
+        tip = f"{pd.Timestamp(p.date):%d %b}: {fmt_inr(p.amount)}, {_DECIDED.get(state, 'waiting')}"
+        cells.append(f'<div class="rc-cell {kind}" title="{escape(tip)}"></div>')
+    if waiting:
+        line = (f"<b>{done} of {len(proposals)}</b> cleared. "
+                f"{_plural(waiting, 'payment is', 'payments are')} waiting for you.")
+    else:
+        line = f"All clear: every one of the {len(proposals)} payments has a decision."
+    return f'<p class="rc-qhead">{line}</p><div class="rc-tally rc-queue">{"".join(cells)}</div>'
+
+
+def proposal_entry(p, kind: str, decision: str | None) -> str:
+    """The passbook entry at the top of each suggestion: who, what the agent suggests and why, amount."""
+    who = escape(p.customer) if p.customer else "No customer named"
+    invoices = f" ({escape(', '.join(p.invoice_nos))})" if p.invoice_nos else ""
+    verb = _DECIDED.get(decision, "Suggests")
+    tag = _DECIDED.get(decision) or ("Didn’t match" if kind == "miss" else "To check")
+    return (f'<div class="rc-entry"><div><div class="rc-who">{who}</div>'
+            f'<div class="rc-what">{verb}: {escape(p.label)}{invoices}</div>'
+            f'<div class="rc-why">{escape(p.explanation)}</div></div>'
+            f'<div class="rc-amt">{fmt_inr(p.amount)}<small>{pd.Timestamp(p.date):%d %b %Y}</small>'
+            f'<span class="rc-conf">{tag}</span></div></div>')
+
+
+__all__ = ["CSS", "header", "summary", "check_rows", "miss_rows", "owed_by_customer", "queue_head",
+           "proposal_entry", "HIGH"]
