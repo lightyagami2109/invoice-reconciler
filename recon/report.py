@@ -22,7 +22,7 @@ def _dates(df: pd.DataFrame, cols: list[str]) -> pd.DataFrame:
 
 
 def matches_table(matches: pd.DataFrame) -> pd.DataFrame:
-    df = _dates(matches, ["date"])
+    df = _dates(matches.drop(columns=["match_pass"], errors="ignore"), ["date"])
     return df.rename(columns={
         "payment_id": "Payment", "date": "Date", "description": "Narration", "amount": "Received (₹)",
         "invoice_nos": "Invoices", "customer": "Customer", "applied": "Applied (₹)", "tds": "TDS (₹)",

@@ -135,6 +135,7 @@ class _Matcher:
 
         self.rows: list[dict] = []
         self.done: set[str] = set()
+        self.current_pass = 0  # which of the four passes is running, saved with each match
 
     # --- helpers ----------------------------------------------------------
 
@@ -211,6 +212,7 @@ class _Matcher:
             "confidence": m["confidence"],
             "rule": m["rule"],
             "why": m["why"],
+            "match_pass": self.current_pass,
         })
         self.done.add(pay["payment_id"])
 
@@ -361,7 +363,9 @@ class _Matcher:
                 "(interest, a refund or an internal transfer).")
 
     def run(self) -> ReconResult:
-        for step in (self.by_reference, self.by_name_and_amount, self.by_name_combination, self.by_amount_only):
+        passes = (self.by_reference, self.by_name_and_amount, self.by_name_combination, self.by_amount_only)
+        for pass_no, step in enumerate(passes, start=1):
+            self.current_pass = pass_no
             for i in self.pays.index:
                 if self.pays.at[i, "payment_id"] in self.done:
                     continue
@@ -375,7 +379,7 @@ class _Matcher:
         as_of = self.s.as_of or (pays["date"].max() if len(pays) else pd.Timestamp.today().normalize())
 
         match_cols = ["payment_id", "date", "description", "amount", "invoice_nos", "customer",
-                      "applied", "tds", "excess", "confidence", "rule", "why"]
+                      "applied", "tds", "excess", "confidence", "rule", "why", "match_pass"]
         matches = pd.DataFrame(self.rows, columns=match_cols)
         if len(matches):
             matches = matches.sort_values(["date", "payment_id"]).reset_index(drop=True)
